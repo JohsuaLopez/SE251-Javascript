@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>Week 7 Lab</title>
+    <link type="text/css" rel="stylesheet" href="style.css" />
+    <script type="text/javascript" src="week7.js"></script>
+
+</head>
+
+<body>
+
+    <div id="form">
+        
+        <form name="info">
+            <p>
+            <label id ="fn-label">First Name</label> <br />
+            <input type="text" id="first-name"/> <span id="fn-error"> </span>
+            </p>
+            
+            <p>
+            <label id ="ln-label">Last Name</label> <br />
+            <input type="text" id="last-name"/> <span id="ln-error"> </span>
+            </p>
+            
+            <p>
+            <label id ="email-label">Email</label> <br />
+            <input type="text" id="email"/> <span id="email-error"> </span>
+            </p>
+            <p>
+            <label id="ec-label">Confirm Email</label> <br />
+            <input type="text" id="email-confirm"/> <span id="ec-error"> </span>
+            </p>
+            <p>
+            <label id ="pn-label">Phone number</label> <br />
+            <input type="text" id="phone-number"/> <span id="pn-error"> </span>
+            </p>
+            
+            <input type="button" value="Submit" onclick="validate()" />
+        </form>
+
+    </div>
+
+    <div id="confirmation">
+        <h1>Confirmation</h1>
+        <p id="info">
+        </p>
+    </div>
+
+</body>
+</html>
