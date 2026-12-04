@@ -40,18 +40,35 @@
     <script>
 
         let options = [`planets`, `starships`, `vehicles`, `people`, `films`, `species`]; 
-        let selectElement = document.querySelector('select');
+        let selectElement = document.querySelector("select");
 
         options.forEach(function(option){
 
-            let choice = document.createElement('option');
+            let choice = document.createElement("option");
 
-            choice.value =
+            choice.value = option;
+            choice.textContent = option;
+
+            selectElement.append(choice);
 
             
 
         });
+        let forms = document.querySelector("form");
+        let num = document.querySelector('input[type="number"]');
+        let output = document.querySelector(".output");
 
+        forms.addEventListener("submit", function(event) {
+            event.preventDefault();
+            getData();
+        });
+
+        async function getData() {
+            let category = selectElement.value;
+            let id = num.value;
+
+            let url = `https://swapi.dev/api/${category}/${id}/`;
+        }
 
 
 
