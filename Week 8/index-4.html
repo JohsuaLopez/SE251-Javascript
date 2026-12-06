@@ -68,6 +68,36 @@
             let id = num.value;
 
             let url = `https://swapi.dev/api/${category}/${id}/`;
+
+            try {
+                let response = await fetch(url);
+
+                if (!response.ok) {
+                    throw new Error("Could not retrieve data");
+                }
+
+                let data = await response.json();
+
+                console.log(data);
+                let firstThree = Object.entries(data).slice(0, 3);
+
+                output.innerHTML = "";
+
+                firstThree.forEach(function([key, value]) {
+                    let p = document.createElement("p");
+
+                    p.textContent = `${key}: ${value}`;
+
+                    output.append(p);
+                });
+
+                output.style.display = "block";                
+
+            } catch (error) {
+                console.error(error);
+                output.textContent = "Error retrieving data";
+                output.style.display = "block";
+            }
         }
 
 
