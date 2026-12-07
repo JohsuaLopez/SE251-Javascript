@@ -1,0 +1,30 @@
+[
+  {
+    "Make": "Jeep",
+    "Model": "Wrangler",
+    "Year": 2024,
+    "Color": "Black",
+    "VIN": "1C4HJXDG5RW123456"
+  },
+  {
+    "Make": "Jeep",
+    "Model": "Grand Cherokee",
+    "Year": 2023,
+    "Color": "White",
+    "VIN": "1C4RJFBG5PC234567"
+  },
+  {
+    "Make": "Jeep",
+    "Model": "Gladiator",
+    "Year": 2022,
+    "Color": "Red",
+    "VIN": "1C6JJTBG2NL345678"
+  },
+  {
+    "Make": "Jeep",
+    "Model": "Compass",
+    "Year": 2024,
+    "Color": "Silver",
+    "VIN": "3C4NJDCB5RT456789"
+  }
+]

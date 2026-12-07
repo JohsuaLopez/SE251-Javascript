@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Jeep JSON Demo</title>
+</head>
+
+<body>
+
+    <h1>Simple Node.js Application That Reads a JSON File Demo</h1>
+
+    <main>
+
+        <h2>Jeep Inventory</h2>
+
+        <table border="1" cellpadding="10" cellspacing="0">
+
+            <thead>
+                <tr>
+                    <th>Make</th>
+                    <th>Model</th>
+                    <th>Year</th>
+                    <th>Color</th>
+                    <th>VIN</th>
+                </tr>
+            </thead>
+
+            <tbody id="jeepTable">
+
+                <!-- Jeep records will be inserted here -->
+
+            </tbody>
+
+        </table>
+
+    </main>
+
+    <script>
+
+        // Read Jeep records from Express API
+        fetch('/jeeps')  // fetch() is asynchronous by design; the browser does not need the "await" keyword to know it should continue executing other code.
+
+            .then(response => {
+                if (!response.ok) {
+                    throw new Error('Unable to retrieve Jeep records');
+                }
+
+                return response.json();
+            })
+
+            .then(jeeps => {
+
+                const table = document.getElementById('jeepTable');
+
+                jeeps.forEach(jeep => {
+
+                    const row = document.createElement('tr');
+
+                    row.innerHTML = `
+                        <td>${jeep.Make}</td>
+                        <td>${jeep.Model}</td>
+                        <td>${jeep.Year}</td>
+                        <td>${jeep.Color}</td>
+                        <td>${jeep.VIN}</td>
+                    `;
+
+                    table.appendChild(row);
+
+                });
+
+            })
+
+            .catch(error => {
+                console.error('Error loading Jeep data:', error);
+            });
+
+    </script>
+
+</body>
+</html>
